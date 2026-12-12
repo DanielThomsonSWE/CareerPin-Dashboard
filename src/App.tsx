@@ -61,8 +61,8 @@ function App() {
   const totalHeadcount = events.reduce((total, event) => total + event.headcount, 0);
   const capacityEvents = events.filter((event) => event.maxCapacity);
   const capacityUsage = capacityEvents.length ? Math.round((capacityEvents.reduce((total, event) => total + event.headcount / (event.maxCapacity as number), 0) / capacityEvents.length) * 100) : 0;
-  const interviewVersionA = 6;
-  const interviewVersionB = 5;
+  const interviewVersionA = 7;
+  const interviewVersionB = 4;
   const interviewSampleSize = interviewVersionA + interviewVersionB;
   const filterCounts = countInteractions(data.interactions, 'filter_selected_');
   const featureCounts = countInteractions(data.interactions, 'feature:');
