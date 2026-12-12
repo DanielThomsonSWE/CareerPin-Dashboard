@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build dashboard
+        env:
+          VITE_SUPABASE_URL: https://xrbfbalbrobqrhhxlzpy.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_UsWJOuMxH9kkrAESZsxNNA_qw1Oj-r1
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
