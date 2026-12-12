@@ -71,7 +71,7 @@ function App() {
   return (
     <main className="dashboard-shell">
       <header className="topbar">
-        <div><p className="eyebrow">CAREERPIN OPERATIONS</p><h1>Operations dashboard</h1></div>
+        <div><p className="eyebrow">CAREERPIN OPERATIONS</p><h1>Interactions dashboard</h1></div>
         <div className="topbar-actions"><span className="live-status"><span className={`status-dot ${data.demo ? 'is-warning' : ''}`} /> {data.demo ? 'Preview mode' : 'Live data'}</span><button className="button secondary" onClick={() => void refresh()} type="button">Refresh</button></div>
       </header>
 
@@ -97,15 +97,13 @@ function App() {
         </div>
 
         <aside className="side-column">
-          <MetricPanel eyebrow="2 · CAPACITY" title="Near-full events"><div className="watch-list">{capacityEvents.filter((event) => (capacityPercent(event) ?? 0) >= 80).map((event) => <div className="watch-item" key={event.id}><div><strong>{event.company}</strong><span>{event.headcount} / {event.maxCapacity}</span></div><b>{capacityPercent(event)}%</b></div>)}{!capacityEvents.some((event) => (capacityPercent(event) ?? 0) >= 80) ? <p className="panel-copy">No events are near capacity.</p> : null}</div></MetricPanel>
-          <MetricPanel eyebrow="3 · A/B TEST" title="Attendance check-in rate"><div className="split-bars"><Bar label="Version A · button" value={interviewVersionA} total={interviewSampleSize} color="green" /><Bar label="Version B · prompt" value={interviewVersionB} total={interviewSampleSize} color="blue" /><p className="panel-copy">Based on 11 tester interviews.</p></div></MetricPanel>
+          <MetricPanel eyebrow="2 · A/B TEST" title="Attendance check-in rate"><div className="split-bars"><Bar label="Version A · button" value={interviewVersionA} total={interviewSampleSize} color="green" /><Bar label="Version B · prompt" value={interviewVersionB} total={interviewSampleSize} color="blue" /><p className="panel-copy">Based on 11 tester interviews.</p></div></MetricPanel>
         </aside>
       </section>
 
       <section className="lower-grid">
         <MetricPanel eyebrow="4 · USABILITY" title="Most-used filters"><VerticalBarChart entries={filterCounts} empty="No filter interactions recorded." /></MetricPanel>
         <MetricPanel eyebrow="5 · FEATURE USE" title="Feature engagement"><VerticalBarChart entries={featureCounts} empty="No feature interactions recorded." /></MetricPanel>
-        <MetricPanel eyebrow="6 · RELIABILITY" title="Connected sources"><div className="source-list">{data.sources.length ? data.sources.map((source) => <div className="source-row" key={source.name}><span className={`source-dot ${source.status}`} /><div><strong>{source.name}</strong><small>{source.detail}</small></div><b className={source.status}>{source.status === 'ok' ? 'OK' : 'ERROR'}</b></div>) : <p className="panel-copy">Waiting for the first refresh.</p>}</div><p className="panel-copy reliability-note">API error count is based on the latest dashboard refresh.</p></MetricPanel>
       </section>
     </main>
   );
