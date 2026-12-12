@@ -98,7 +98,7 @@ function App() {
 
         <aside className="side-column">
           <MetricPanel eyebrow="2 · CAPACITY" title="Near-full events"><div className="watch-list">{capacityEvents.filter((event) => (capacityPercent(event) ?? 0) >= 80).map((event) => <div className="watch-item" key={event.id}><div><strong>{event.company}</strong><span>{event.headcount} / {event.maxCapacity}</span></div><b>{capacityPercent(event)}%</b></div>)}{!capacityEvents.some((event) => (capacityPercent(event) ?? 0) >= 80) ? <p className="panel-copy">No events are near capacity.</p> : null}</div></MetricPanel>
-          <MetricPanel eyebrow="3 · A/B TEST" title="Attendance check-in rate"><div className="split-bars"><Bar label="Version A · button" value={interviewVersionA} total={interviewSampleSize} color="green" /><Bar label="Version B · prompt" value={interviewVersionB} total={interviewSampleSize} color="blue" /><p className="panel-copy">Hard-coded tester interview sample: 11 participants.</p></div></MetricPanel>
+          <MetricPanel eyebrow="3 · A/B TEST" title="Attendance check-in rate"><div className="split-bars"><Bar label="Version A · button" value={interviewVersionA} total={interviewSampleSize} color="green" /><Bar label="Version B · prompt" value={interviewVersionB} total={interviewSampleSize} color="blue" /><p className="panel-copy">Based on 11 tester interviews.</p></div></MetricPanel>
         </aside>
       </section>
 
