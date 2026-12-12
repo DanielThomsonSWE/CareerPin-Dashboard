@@ -61,10 +61,9 @@ function App() {
   const totalHeadcount = events.reduce((total, event) => total + event.headcount, 0);
   const capacityEvents = events.filter((event) => event.maxCapacity);
   const capacityUsage = capacityEvents.length ? Math.round((capacityEvents.reduce((total, event) => total + event.headcount / (event.maxCapacity as number), 0) / capacityEvents.length) * 100) : 0;
-  const attendance = data.interactions.filter((item) => item.interaction === 'attendance');
-  const versionA = attendance.filter((item) => item.variant === 'A').length;
-  const versionB = attendance.filter((item) => item.variant === 'B').length;
-  const variantTracked = versionA + versionB > 0;
+  const interviewVersionA = 6;
+  const interviewVersionB = 5;
+  const interviewSampleSize = interviewVersionA + interviewVersionB;
   const filterCounts = countInteractions(data.interactions, 'filter_selected_');
   const featureCounts = countInteractions(data.interactions, 'feature:');
   const apiErrors = data.sources.filter((source) => source.status === 'error').length;
@@ -82,7 +81,7 @@ function App() {
         <Metric label="Upcoming events" value={String(data.events.length)} detail="Events in the monitor" />
         <Metric label="Student check-ins" value={String(totalHeadcount)} detail="Current event headcount" />
         <Metric label="Capacity usage" value={`${capacityUsage}%`} detail="Average for capped events" />
-        <Metric label="A/B check-ins" value={variantTracked ? `${versionA} / ${versionB}` : '—'} detail={variantTracked ? 'Version A / Version B' : 'Variant not recorded yet'} />
+        <Metric label="A/B check-ins" value={`${interviewVersionA} / ${interviewVersionB}`} detail={`Tester interviews · n=${interviewSampleSize}`} />
         <Metric label="API errors" value={String(apiErrors)} detail={apiErrors ? 'Sources need attention' : 'No errors reported'} tone={apiErrors ? 'danger' : 'default'} />
       </section>
 
@@ -99,7 +98,7 @@ function App() {
 
         <aside className="side-column">
           <MetricPanel eyebrow="2 · CAPACITY" title="Near-full events"><div className="watch-list">{capacityEvents.filter((event) => (capacityPercent(event) ?? 0) >= 80).map((event) => <div className="watch-item" key={event.id}><div><strong>{event.company}</strong><span>{event.headcount} / {event.maxCapacity}</span></div><b>{capacityPercent(event)}%</b></div>)}{!capacityEvents.some((event) => (capacityPercent(event) ?? 0) >= 80) ? <p className="panel-copy">No events are near capacity.</p> : null}</div></MetricPanel>
-          <MetricPanel eyebrow="3 · A/B TEST" title="Attendance check-in rate"><div className="split-bars">{variantTracked ? <><Bar label="Version A · button" value={versionA} total={attendance.length} color="green" /><Bar label="Version B · prompt" value={versionB} total={attendance.length} color="blue" /></> : <p className="panel-copy">Attendance is recorded, but the current mobile interaction does not store the A/B variant yet.</p>}</div></MetricPanel>
+          <MetricPanel eyebrow="3 · A/B TEST" title="Attendance check-in rate"><div className="split-bars"><Bar label="Version A · button" value={interviewVersionA} total={interviewSampleSize} color="green" /><Bar label="Version B · prompt" value={interviewVersionB} total={interviewSampleSize} color="blue" /><p className="panel-copy">Hard-coded tester interview sample: 11 participants.</p></div></MetricPanel>
         </aside>
       </section>
 
