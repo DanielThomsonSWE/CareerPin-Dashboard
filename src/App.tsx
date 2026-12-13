@@ -61,9 +61,11 @@ function App() {
   const totalHeadcount = events.reduce((total, event) => total + event.headcount, 0);
   const capacityEvents = events.filter((event) => event.maxCapacity);
   const capacityUsage = capacityEvents.length ? Math.round((capacityEvents.reduce((total, event) => total + event.headcount / (event.maxCapacity as number), 0) / capacityEvents.length) * 100) : 0;
-  const interviewVersionA = 7;
-  const interviewVersionB = 4;
-  const interviewSampleSize = interviewVersionA + interviewVersionB;
+  const interviewVersionACheckins = 2;
+  const interviewVersionATotal = 5;
+  const interviewVersionBCheckins = 5;
+  const interviewVersionBTotal = 5;
+  const interviewSampleSize = interviewVersionATotal + interviewVersionBTotal;
   const filterCounts = countInteractions(data.interactions, 'filter_selected_');
   const featureCounts = countInteractions(data.interactions, 'feature:');
   const apiErrors = data.sources.filter((source) => source.status === 'error').length;
@@ -81,7 +83,7 @@ function App() {
         <Metric label="Upcoming events" value={String(data.events.length)} detail="Events in the monitor" />
         <Metric label="Student check-ins" value={String(totalHeadcount)} detail="Current event headcount" />
         <Metric label="Capacity usage" value={`${capacityUsage}%`} detail="Average for capped events" />
-        <Metric label="A/B check-ins" value={`${interviewVersionA} / ${interviewVersionB}`} detail={`Tester interviews · n=${interviewSampleSize}`} />
+        <Metric label="A/B check-ins" value={`${interviewVersionACheckins}/${interviewVersionATotal} · ${interviewVersionBCheckins}/${interviewVersionBTotal}`} detail={`Tester interviews · n=${interviewSampleSize}`} />
         <Metric label="API errors" value={String(apiErrors)} detail={apiErrors ? 'Sources need attention' : 'No errors reported'} tone={apiErrors ? 'danger' : 'default'} />
       </section>
 
@@ -97,7 +99,7 @@ function App() {
         </div>
 
         <aside className="side-column">
-          <MetricPanel title="Attendance check-in rate"><div className="split-bars"><Bar label="Version A · button" value={interviewVersionA} total={interviewSampleSize} color="green" /><Bar label="Version B · prompt" value={interviewVersionB} total={interviewSampleSize} color="blue" /><p className="panel-copy">Based on 11 tester interviews.</p></div></MetricPanel>
+          <MetricPanel title="Attendance check-in rate"><div className="split-bars"><Bar label="Version A · button" value={interviewVersionACheckins} total={interviewVersionATotal} color="green" /><Bar label="Version B · prompt" value={interviewVersionBCheckins} total={interviewVersionBTotal} color="blue" /><p className="panel-copy">Based on {interviewSampleSize} tester interviews.</p></div></MetricPanel>
         </aside>
       </section>
 
