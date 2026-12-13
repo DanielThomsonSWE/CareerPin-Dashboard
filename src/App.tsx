@@ -87,7 +87,7 @@ function App() {
 
       <section className="workspace-grid">
         <div className="panel events-panel">
-          <div className="panel-heading"><div><p className="eyebrow">1 · EVENT HEALTH</p><h2>Event monitor</h2></div><input aria-label="Search events" onChange={(event) => setQuery(event.target.value)} placeholder="Search events" value={query} /></div>
+          <div className="panel-heading"><h2>Event monitor</h2><input aria-label="Search events" onChange={(event) => setQuery(event.target.value)} placeholder="Search events" value={query} /></div>
           <div className="event-tabs" role="tablist" aria-label="Event status"><TabButton active={eventTab === 'all'} label={`All events · ${events.length}`} onClick={() => setEventTab('all')} /><TabButton active={eventTab === 'past'} label={`Past events · ${pastEvents.length}`} onClick={() => setEventTab('past')} /><TabButton active={eventTab === 'upcoming'} label={`Upcoming events · ${upcomingEvents.length}`} onClick={() => setEventTab('upcoming')} /></div>
           <div className="event-table-wrap"><table><thead><tr><th>Event</th><th>When</th><th>Attendance</th><th>Capacity</th></tr></thead><tbody>
             {loading ? <tr><td className="empty" colSpan={4}>Loading connected events…</td></tr> : filteredEvents.map((event) => { const percent = capacityPercent(event); return <tr key={event.id}><td><strong>{event.company}</strong><span>{event.title}</span></td><td>{formatDate(event.startTime)}<span>{event.locationName}</span></td><td><strong>{event.headcount}</strong><span>checked in</span></td><td>{event.maxCapacity ? <><div className="capacity-line"><span style={{ width: `${percent}%` }} /></div><span>{percent}% · {event.maxCapacity - event.headcount} spots left</span></> : <span>No limit</span>}</td></tr>; })}
@@ -97,13 +97,13 @@ function App() {
         </div>
 
         <aside className="side-column">
-          <MetricPanel eyebrow="2 · A/B TEST" title="Attendance check-in rate"><div className="split-bars"><Bar label="Version A · button" value={interviewVersionA} total={interviewSampleSize} color="green" /><Bar label="Version B · prompt" value={interviewVersionB} total={interviewSampleSize} color="blue" /><p className="panel-copy">Based on 11 tester interviews.</p></div></MetricPanel>
+          <MetricPanel title="Attendance check-in rate"><div className="split-bars"><Bar label="Version A · button" value={interviewVersionA} total={interviewSampleSize} color="green" /><Bar label="Version B · prompt" value={interviewVersionB} total={interviewSampleSize} color="blue" /><p className="panel-copy">Based on 11 tester interviews.</p></div></MetricPanel>
         </aside>
       </section>
 
       <section className="lower-grid">
-        <MetricPanel eyebrow="4 · USABILITY" title="Most-used filters"><VerticalBarChart entries={filterCounts} empty="No filter interactions recorded." /></MetricPanel>
-        <MetricPanel eyebrow="5 · FEATURE USE" title="Feature engagement"><VerticalBarChart entries={featureCounts} empty="No feature interactions recorded." /></MetricPanel>
+        <MetricPanel title="Most-used filters"><VerticalBarChart entries={filterCounts} empty="No filter interactions recorded." /></MetricPanel>
+        <MetricPanel title="Feature engagement"><VerticalBarChart entries={featureCounts} empty="No feature interactions recorded." /></MetricPanel>
       </section>
     </main>
   );
@@ -113,8 +113,8 @@ function Metric({ label, value, detail, tone = 'default' }: { label: string; val
   return <article className={`metric-card ${tone}`}><span>{label}</span><strong>{value}</strong><small>{detail}</small></article>;
 }
 
-function MetricPanel({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
-  return <div className="panel"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{children}</div>;
+function MetricPanel({ title, children }: { title: string; children: ReactNode }) {
+  return <div className="panel"><h2>{title}</h2>{children}</div>;
 }
 
 function Bar({ label, value, total, color }: { label: string; value: number; total: number; color: 'green' | 'blue' }) {
